@@ -13,6 +13,7 @@ function useFakeClient({ response, chatAnswer = '普通模型回答', responseEr
     webSearch: {
       enabled: true,
       strategy: 'hybrid',
+      provider: 'responses',
       fallbackNotice: '联网搜索暂时不可用，以下内容可能不是最新。',
     },
     extra: {

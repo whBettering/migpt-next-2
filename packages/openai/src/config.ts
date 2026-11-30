@@ -42,6 +42,29 @@ export type OpenAIConfig = DeepPartial<{
     enabled: boolean;
     /** `hybrid` 先本地判断时效性，`auto` 则每次都交给模型判断。 */
     strategy: 'auto' | 'hybrid';
+    /**
+     * 联网方式：
+     * - `exa`：调 Exa 搜索 API（需 EXA_API_KEY），自带正文抽取，最稳。
+     * - `local`：本地抓取搜索结果页，把摘要注入提示词。任何兼容 chat 的模型都能用。
+     * - `responses`：交给服务商的 Responses API + `web_search` 工具（需服务商支持）。
+     */
+    provider: 'exa' | 'local' | 'responses';
+    /** `provider: exa` 时的搜索参数。 */
+    exa: {
+      apiKey: string;
+      endpoint: string;
+      limit: number;
+      timeout: number;
+      maxSnippetLength: number;
+    };
+    /** `provider: local` 时的搜索参数。 */
+    localSearch: {
+      endpoint: string;
+      limit: number;
+      timeout: number;
+      maxSnippetLength: number;
+      userAgent: string;
+    };
     /** Responses 或搜索失败时，普通模型回答前的提示。 */
     fallbackNotice: string;
   };
@@ -63,6 +86,22 @@ export const kDefaultOpenAIConfig: OpenAIConfig = {
   webSearch: {
     enabled: false,
     strategy: 'hybrid',
+    provider: 'local',
+    exa: {
+      apiKey: '',
+      endpoint: 'https://api.exa.ai/search',
+      limit: 4,
+      timeout: 10000,
+      maxSnippetLength: 600,
+    },
+    localSearch: {
+      endpoint: 'https://cn.bing.com/search',
+      limit: 5,
+      timeout: 8000,
+      maxSnippetLength: 300,
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    },
     fallbackNotice: '联网搜索暂时不可用，以下内容可能不是最新。',
   },
   extra: {

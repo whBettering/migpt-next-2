@@ -5,6 +5,7 @@ import type { RequestOptions } from 'openai/core';
 import type { ChatCompletionCreateParamsBase } from 'openai/resources/chat/completions';
 import { ProxyAgent } from 'proxy-agent';
 import { type OpenAIConfig, kDefaultOpenAIConfig } from './config.js';
+import { injectSearchContext, latestUserText, searchExa, searchWeb } from './search.js';
 import { parseWebSearchResponse, shouldUseWebSearch } from './web-search.js';
 
 export {
@@ -13,6 +14,18 @@ export {
   shouldUseWebSearch,
 } from './web-search.js';
 export type { WebSearchResult, WebSearchSource } from './web-search.js';
+export {
+  decodeHtmlEntities,
+  formatSearchContext,
+  injectSearchContext,
+  latestUserText,
+  parseBingHtml,
+  parseExaResponse,
+  searchExa,
+  searchWeb,
+  stripHtml,
+} from './search.js';
+export type { ExaSearchConfig, LocalSearchConfig, SearchHit } from './search.js';
 
 class _OpenAI {
   private _client?: OpenAIClient;
@@ -77,9 +90,10 @@ class _OpenAI {
     const webSearchEnabled =
       !params.stream &&
       this.config.webSearch?.enabled &&
-      (this.config.webSearch.strategy === 'auto' ||
-        shouldUseWebSearch(params.messages as any[]));
-    if (webSearchEnabled) {
+      (this.config.webSearch.strategy === 'auto' || shouldUseWebSearch(params.messages as any[]));
+    let requestParams: any = params;
+
+    if (webSearchEnabled && this.config.webSearch?.provider === 'responses') {
       try {
         const response = await this._client!.responses.create(
           {
@@ -119,10 +133,36 @@ class _OpenAI {
         console.error(`❌ 联网搜索异常，将使用普通模型回答：${message}`);
         fallbackNotice = this.config.webSearch?.fallbackNotice ?? '';
       }
+    } else if (webSearchEnabled) {
+      // 自研搜索：先拿到搜索结果，再把资料注入提示词，任何 chat-only 模型都能联网。
+      const provider = this.config.webSearch?.provider ?? 'local';
+      try {
+        const query = latestUserText(params.messages as any[]);
+        const hits =
+          provider === 'exa'
+            ? await searchExa(query, this.config.webSearch?.exa)
+            : await searchWeb(query, this.config.webSearch?.localSearch);
+        if (hits.length > 0) {
+          console.log(
+            `🌐 已注入 ${hits.length} 条联网搜索结果（${provider}）：`,
+            hits.map((hit) => hit.title).join(' | '),
+          );
+          requestParams = {
+            ...params,
+            messages: injectSearchContext(params.messages as any[], hits) as any,
+          };
+        } else {
+          console.log('🌐 联网搜索没有返回结果，改用普通回答');
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        console.error(`❌ 联网搜索异常，将使用普通模型回答：${message}`);
+        fallbackNotice = this.config.webSearch?.fallbackNotice ?? '';
+      }
     }
 
     const res = await this._client!.chat.completions.create(
-      params,
+      requestParams,
       mergedRequestOptions,
     ).catch(async (e) => {
       const message = e instanceof Error ? e.message : String(e);
