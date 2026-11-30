@@ -27,40 +27,6 @@ importers:
         specifier: ^5.8.2
         version: 5.8.2
 
-  apps/example:
-    dependencies:
-      '@mi-gpt/next':
-        specifier: ^1.3.2
-        version: 1.3.2
-
-  packages/next:
-    dependencies:
-      '@mi-gpt/chat':
-        specifier: workspace:*
-        version: link:../../packages/chat
-      '@mi-gpt/engine':
-        specifier: workspace:*
-        version: link:../../packages/engine
-      '@mi-gpt/miot':
-        specifier: workspace:*
-        version: link:../../packages/miot
-      '@mi-gpt/utils':
-        specifier: workspace:*
-        version: link:../../packages/utils
-    devDependencies:
-      '@mi-gpt/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@types/node':
-        specifier: ^22.14.0
-        version: 22.14.0
-      tsup:
-        specifier: ^8.4.0
-        version: 8.4.0(tsx@4.19.3)(typescript@5.8.2)
-      typescript:
-        specifier: ^5.8.2
-        version: 5.8.2
-
   packages/chat:
     dependencies:
       '@mi-gpt/openai':
@@ -157,6 +123,34 @@ importers:
         specifier: ^5.8.2
         version: 5.8.2
 
+  packages/next:
+    dependencies:
+      '@mi-gpt/chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@mi-gpt/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@mi-gpt/miot':
+        specifier: workspace:*
+        version: link:../miot
+      '@mi-gpt/utils':
+        specifier: workspace:*
+        version: link:../utils
+    devDependencies:
+      '@mi-gpt/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: ^22.14.0
+        version: 22.14.0
+      tsup:
+        specifier: ^8.4.0
+        version: 8.4.0(tsx@4.19.3)(typescript@5.8.2)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.8.2
+
   packages/openai:
     dependencies:
       '@mi-gpt/utils':
@@ -172,6 +166,28 @@ importers:
       '@mi-gpt/config':
         specifier: workspace:*
         version: link:../config
+      tsup:
+        specifier: ^8.4.0
+        version: 8.4.0(tsx@4.19.3)(typescript@5.8.2)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.8.2
+
+  packages/server:
+    dependencies:
+      '@mi-gpt/chat':
+        specifier: workspace:*
+        version: link:../chat
+      '@mi-gpt/next':
+        specifier: workspace:*
+        version: link:../next
+    devDependencies:
+      '@mi-gpt/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: ^22.14.0
+        version: 22.14.0
       tsup:
         specifier: ^8.4.0
         version: 8.4.0(tsx@4.19.3)(typescript@5.8.2)
@@ -502,34 +518,6 @@ packages:
 
   '@manypkg/get-packages@1.1.3':
     resolution: {integrity: sha512-fo+QhuU3qE/2TQMQmbVMqaQ6EWbMhi4ABWP+O4AM1NqPBuy0OrApV5LO6BrrgnhtAHS2NH6RrVk9OL181tTi8A==}
-
-  '@mi-gpt/chat@1.1.1':
-    resolution: {integrity: sha512-C5b498nGC1ZAg6/Nl5XWneOwnUQ9CgK+0wCEqNDHYkj96YWqpbW3uGS6ubgNncpVMg/uXMoc55l1hsUF0lz+oQ==}
-    engines: {node: '>=16'}
-
-  '@mi-gpt/engine@1.2.1':
-    resolution: {integrity: sha512-EmBVS/l1xj8N54ZHRmYcV0jl9vh0QBPsyMdjwmS5h9+cdG40ItUq+shVg9ZHJrwoixKIiagYJ4lAjw+yUQ1DUQ==}
-    engines: {node: '>=16'}
-
-  '@mi-gpt/miot@1.2.2':
-    resolution: {integrity: sha512-HM4jkfuorGdhSMSnzeaNtDh3yy5Njdo6FNJD3oqYZ4PEinJ41smvnADtnp2g/tM817owuWrm4vJDU6uHgeMAgQ==}
-    engines: {node: '>=16'}
-
-  '@mi-gpt/next@1.3.2':
-    resolution: {integrity: sha512-xd2dClSzpCpQfjlJ9P1w1DNHI3v/19GgOUGbhuh3ICbctviMoGdLPvHJydk5mqkTsCjidm/P4wfhB4AAJRNccg==}
-    engines: {node: '>=16'}
-
-  '@mi-gpt/openai@1.1.1':
-    resolution: {integrity: sha512-pEs9y/GMY/ZDmlFfcBuowuvyE+j3cTKeQY0cMhZ9AobXD/qGNWlP7gQXojsSbVg/D0bB2snhEiWv/X5s1EzJWg==}
-    engines: {node: '>=16'}
-
-  '@mi-gpt/stream@1.1.1':
-    resolution: {integrity: sha512-4zd8brCqGX05tStweUWFdeE4EVpZGtFXHfvfYqvdJWccFK4PZkW3ynvJ0lc4N8SdsJo5Ml6XxOftRpZUnfGJtg==}
-    engines: {node: '>=16'}
-
-  '@mi-gpt/utils@1.1.1':
-    resolution: {integrity: sha512-FiGHV2RDBRGE/Xb9Q5H757t3ZqOpo6gL+44VXiRxQb3fQiapOpn038RAWErHJYZajYzkxP2jl8Wggsb+wp77Zg==}
-    engines: {node: '>=16'}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -1896,67 +1884,6 @@ snapshots:
       fs-extra: 8.1.0
       globby: 11.1.0
       read-yaml-file: 1.1.0
-
-  '@mi-gpt/chat@1.1.1':
-    dependencies:
-      '@mi-gpt/openai': 1.1.1
-      '@mi-gpt/stream': 1.1.1
-      '@mi-gpt/utils': 1.1.1
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
-      - ws
-      - zod
-
-  '@mi-gpt/engine@1.2.1':
-    dependencies:
-      '@mi-gpt/chat': 1.1.1
-      '@mi-gpt/openai': 1.1.1
-      '@mi-gpt/stream': 1.1.1
-      '@mi-gpt/utils': 1.1.1
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
-      - ws
-      - zod
-
-  '@mi-gpt/miot@1.2.2':
-    dependencies:
-      '@mi-gpt/utils': 1.1.1
-      axios: 1.8.4
-      pako: 2.1.0
-    transitivePeerDependencies:
-      - debug
-
-  '@mi-gpt/next@1.3.2':
-    dependencies:
-      '@mi-gpt/chat': 1.1.1
-      '@mi-gpt/engine': 1.2.1
-      '@mi-gpt/miot': 1.2.2
-      '@mi-gpt/utils': 1.1.1
-    transitivePeerDependencies:
-      - debug
-      - encoding
-      - supports-color
-      - ws
-      - zod
-
-  '@mi-gpt/openai@1.1.1':
-    dependencies:
-      '@mi-gpt/utils': 1.1.1
-      openai: 4.91.1
-      proxy-agent: 6.5.0
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
-      - ws
-      - zod
-
-  '@mi-gpt/stream@1.1.1':
-    dependencies:
-      '@mi-gpt/utils': 1.1.1
-
-  '@mi-gpt/utils@1.1.1': {}
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:

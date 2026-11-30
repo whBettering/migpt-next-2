@@ -1,0 +1,33 @@
+{
+  "name": "@mi-gpt/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MiGPT HTTP API 服务层：在消息轮询之上暴露 /health /say /ask",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@mi-gpt/chat": "workspace:*",
+    "@mi-gpt/next": "workspace:*"
+  },
+  "devDependencies": {
+    "@mi-gpt/config": "workspace:*",
+    "@types/node": "^22.14.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
